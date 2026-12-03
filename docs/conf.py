@@ -51,6 +51,7 @@ authors = {
     "jejomath": ("Jesse Johnson", "https://github.com/jejomath"),
     "jkobject": ("Jeremie Kalfon", "https://www.jkobject.com"),
     "jpfeuffer": ("Julianus Pfeuffer", "https://github.com/jpfeuffer"),
+    "joesaelens": ("Joe Saelens", "https://github.com/joesaelens"),
     "keller-mark": ("Mark Keller", "https://github.com/keller-mark"),
     "Koncopd": ("Sergei Rybakov", "https://github.com/Koncopd"),
     "lazappi": ("Luke Zappia", "https://github.com/lazappi"),
