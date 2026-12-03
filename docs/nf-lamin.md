@@ -20,8 +20,8 @@ docs: https://docs.lamin.ai/nf-lamin
 repo: https://github.com/laminlabs/nf-lamin
 ---
 
-Nextflow pipelines are a reproducible part of the data stack in many life science organizations.
-The flow around a run is often brittle: how wetlab samples and metadata enter a pipeline, and how later analyses use its outputs, can rarely be traced.
+Nextflow powers data pipelines across the life sciences.
+But the data flow around a pipeline can be hard to trace. Which samples and metadata went in? Which analyses used the outputs?
 Here we present `nf-lamin`, an open-source Nextflow plugin that records that lineage without changing the pipeline.
 It resolves inputs through Nextflow's `file()` mechanism and registers outputs through Nextflow's artifact publishing system.
 
@@ -37,7 +37,7 @@ Analytical workflows in Python or R often start in a setting like this:
 <img src="https://lamin-site-assets.s3.amazonaws.com/.lamindb/zy0p2pPy7SY2qvB80000.png" alt="A Slack thread: results posted as an S3 path months ago, questions arriving today." width="600" style="padding: 0;"/>
 </div>
 
-On a good day, tracing sample sheets and reference genomes back through output paths and execution logs just costs a certain amount of LLM tokens. In practice people just rerun the workflow with the parameters they think were used, and hope the results come close enough. For Python and R workflows, `lamindb` & `laminr` already fix the problem of data lineage: one `track()` call records the code, its execution, and the data it touched, and every artifact gets a `uid` that identifies it wherever it is stored.
+On a good day, tracing sample sheets and reference genomes back through output paths and execution logs just costs a certain amount of LLM tokens. In practice people often rerun the workflow with the parameters they think were used, and hope the results come close enough. For Python and R workflows, `lamindb` & `laminr` already fix the problem of data lineage: one `track()` call records the code, its execution, and the data it touched, and every artifact gets a `uid` that identifies it wherever it is stored.
 
 `nf-lamin` brings the same traceability to Nextflow. Enable the plugin in your Nextflow config and launch the pipeline the way you always do:
 
@@ -46,6 +46,7 @@ nextflow run nf-core/scrnaseq --input s3://my-bucket/samplesheet.csv --outdir s3
 ```
 
 Every remote file a process reads is linked to the run as an input artifact, and every file the pipeline publishes as an output artifact.
+Thereby any Nextflow pipeline becomes one deterministic component in the organizations data flow.
 
 ## Inputs & outputs
 
@@ -100,7 +101,7 @@ lamin get artifact --uid rF7oiknTdhpfqU5H
 ::::
 :::::
 
-## Lineage across R, Nextflow & Python
+## An example
 
 `nf-lamin` tracks lineage across languages, not just within Nextflow. To show this end to end, we ran a small showcase: build a sample sheet in an R script, quantify public 10x PBMC data with `nf-core/scrnaseq`, and assign cell types to the resulting AnnData file with CellTypist in a Python script.
 
