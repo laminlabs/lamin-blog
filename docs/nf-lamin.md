@@ -23,6 +23,12 @@ The flow around a run is often brittle: how wetlab samples and metadata enter a 
 Here we present `nf-lamin`, an open-source Nextflow plugin that records that lineage without changing the pipeline.
 It resolves inputs through Nextflow's `file()` mechanism and registers outputs through Nextflow's artifact publishing system.
 
+```{raw} html
+<div style="text-align: center">
+<iframe width="560" height="315" src="https://www.youtube.com/embed/SXpiF5qEswE?si=Eqn4dBZyFDrbcxvm" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+```
+
 Analytical workflows in Python or R often start in a setting like this:
 
 <div style="text-align: center">
@@ -262,7 +268,7 @@ artifact$view_lineage()
 
 `view_lineage()` renders the graph in the Python or R session. On the LaminHub UI, one can interactively explore each node to open their metadata (click the image to explore):
 
-:::{figure} _static/nf-lamin/lineage.png
+:::{figure} \_static/nf-lamin/lineage.png
 :alt: The full cross-language lineage of showcase/pbmc8k_celltyped.h5ad on LaminHub
 :width: 700px
 :align: center
@@ -271,15 +277,15 @@ artifact$view_lineage()
 
 Every node in this graph lives in `laminlabs/lamindata`:
 
-| Step | Run | Output artifact |
-| --- | --- | --- |
-| 1. Sample sheet (R) | [run](https://lamin.ai/laminlabs/lamindata/run/lImad5Q6qnIPcTAE) | [`showcase/pbmc8k_samplesheet.csv`](https://lamin.ai/laminlabs/lamindata/artifact/rF7oiknTdhpfqU5H0000) |
-| 2. Pipeline (Nextflow) | [run](https://lamin.ai/laminlabs/lamindata/run/XQYuAkIYyecNSpcf) | [combined count matrix](https://lamin.ai/laminlabs/lamindata/artifact/5usKAo9edoKsMrh50000) |
-| 3. Cell typing (Python) | [run](https://lamin.ai/laminlabs/lamindata/run/RF4VGaUDcll78JFm) | [`showcase/pbmc8k_celltyped.h5ad`](https://lamin.ai/laminlabs/lamindata/artifact/GWxjro1eLIeJBjwX0000) |
+| Step                    | Run                                                              | Output artifact                                                                                         |
+| ----------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| 1. Sample sheet (R)     | [run](https://lamin.ai/laminlabs/lamindata/run/lImad5Q6qnIPcTAE) | [`showcase/pbmc8k_samplesheet.csv`](https://lamin.ai/laminlabs/lamindata/artifact/rF7oiknTdhpfqU5H0000) |
+| 2. Pipeline (Nextflow)  | [run](https://lamin.ai/laminlabs/lamindata/run/XQYuAkIYyecNSpcf) | [combined count matrix](https://lamin.ai/laminlabs/lamindata/artifact/5usKAo9edoKsMrh50000)             |
+| 3. Cell typing (Python) | [run](https://lamin.ai/laminlabs/lamindata/run/RF4VGaUDcll78JFm) | [`showcase/pbmc8k_celltyped.h5ad`](https://lamin.ai/laminlabs/lamindata/artifact/GWxjro1eLIeJBjwX0000)  |
 
 Opening the `nf-core/scrnaseq` node lands on the [pipeline run](https://lamin.ai/laminlabs/lamindata/run/XQYuAkIYyecNSpcf): the exact pipeline revision, the inputs it read, the outputs it published, and the Nextflow execution report. nf-core pipelines write that report by default, and `nf-lamin` attaches it to the run.
 
-:::{figure} _static/nf-lamin/run.png
+:::{figure} \_static/nf-lamin/run.png
 :alt: The nf-core/scrnaseq run on LaminHub, with its inputs, outputs and Nextflow execution report
 :width: 700px
 :align: center
@@ -316,3 +322,5 @@ We are grateful to the Nextflow team for merging several pull request into Nextf
 ## Author contributions
 
 Robrecht designed and implemented the `nf-lamin` plugin, Lamin's Java client, and made several pull requests to Nextflow itself to enable hooking into its publishing system.
+
+All co-authors assisted with diverse contributions.
