@@ -277,11 +277,11 @@ artifact$view_lineage()
 
 Every node in this graph lives in `laminlabs/lamindata`:
 
-| Step                    | Run                                                              | Output artifact                                                                                         |
-| ----------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| 1. Sample sheet (R)     | [run](https://lamin.ai/laminlabs/lamindata/run/lImad5Q6qnIPcTAE) | [`showcase/pbmc8k_samplesheet.csv`](https://lamin.ai/laminlabs/lamindata/artifact/rF7oiknTdhpfqU5H0000) |
-| 2. Pipeline (Nextflow)  | [run](https://lamin.ai/laminlabs/lamindata/run/XQYuAkIYyecNSpcf) | [combined count matrix](https://lamin.ai/laminlabs/lamindata/artifact/5usKAo9edoKsMrh50000)             |
-| 3. Cell typing (Python) | [run](https://lamin.ai/laminlabs/lamindata/run/RF4VGaUDcll78JFm) | [`showcase/pbmc8k_celltyped.h5ad`](https://lamin.ai/laminlabs/lamindata/artifact/GWxjro1eLIeJBjwX0000)  |
+| Step                    | Run                                                              | Output artifact                                                                                                         |
+| ----------------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| 1. Sample sheet (R)     | [run](https://lamin.ai/laminlabs/lamindata/run/lImad5Q6qnIPcTAE) | [`showcase/pbmc8k_samplesheet.csv`](https://lamin.ai/laminlabs/lamindata/artifact/rF7oiknTdhpfqU5H0000)                 |
+| 2. Pipeline (Nextflow)  | [run](https://lamin.ai/laminlabs/lamindata/run/XQYuAkIYyecNSpcf) | [`showcase/combined_cellbender_filter_matrix.h5ad`](https://lamin.ai/laminlabs/lamindata/artifact/5usKAo9edoKsMrh50000) |
+| 3. Cell typing (Python) | [run](https://lamin.ai/laminlabs/lamindata/run/RF4VGaUDcll78JFm) | [`showcase/pbmc8k_celltyped.h5ad`](https://lamin.ai/laminlabs/lamindata/artifact/GWxjro1eLIeJBjwX0000)                  |
 
 Opening the `nf-core/scrnaseq` node lands on the [pipeline run](https://lamin.ai/laminlabs/lamindata/run/XQYuAkIYyecNSpcf): the exact pipeline revision, the inputs it read, the outputs it published, and the Nextflow execution report. nf-core pipelines write that report by default, and `nf-lamin` attaches it to the run.
 
@@ -319,5 +319,4 @@ We are grateful to the Nextflow team for merging several pull request into Nextf
 ## Author contributions
 
 Robrecht designed and implemented the `nf-lamin` plugin, Lamin's Java client, and made several pull requests to Nextflow itself to enable hooking into its publishing system.
-
-All co-authors assisted with diverse contributions.
+All other authors assisted with diverse contributions.
