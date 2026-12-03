@@ -52,19 +52,16 @@ Thereby any Nextflow pipeline becomes one deterministic component in the organiz
 
 Inputs and outputs can be addressed in two ways, and both can be mixed within one run:
 
-- **A remote path** (`https://`, `s3://`, `gs://`, ...). Nextflow accesses it with your own cloud credentials, configured as usual. An input that is already an artifact in LaminDB is matched by its path; anything else is registered on the fly.
-- **A `lamin://` URI**. An input artifact is referenced by its `uid`, and outputs are published into a storage location of your LaminDB instance. Lamin federates the credentials (for storages it manages), so no further configuration of credentials is needed.
+- **A path** (`s3://`, `gs://`, `https://`, ...). Nextflow accesses it with your own credentials, configured as usual. An input that is already an artifact in LaminDB is matched by its path; any other files are registered as artifacts on the fly.
+- **A `lamin://` URI**. An input artifact is referenced by its `uid`, and outputs are published into a storage location of your LaminDB instance. LaminHub federates storage credentials, so no further configuration of credentials is needed.
 
-:::{tip}
-We recommend using `lamin://` URIs, as Lamin then manages access to the underlying data for you:
+This is how a call with Lamin URIs looks like:
 
 ```bash
 nextflow run nf-core/scrnaseq \
   --input  lamin://laminlabs/lamindata/artifact/rF7oiknTdhpfqU5H \
   --outdir 'lamin://laminlabs/lamindata#prefix=results'
 ```
-
-:::
 
 An output location is written as `lamin://<owner>/<instance>?prefix=<key>`. Nextflow's `file()` reads `?` as a glob wildcard, which breaks the `--outdir` validation of nf-core pipelines, so since `nf-lamin` 1.0.1 a `#` can be used in its place.
 
