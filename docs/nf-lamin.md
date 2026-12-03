@@ -270,12 +270,9 @@ artifact$view_lineage()
 
 `view_lineage()` renders the graph in the Python or R session. On the LaminHub UI, one can interactively explore each node to open their metadata (click the image to explore):
 
-:::{figure} \_static/nf-lamin/lineage.png
-:alt: The full cross-language lineage of showcase/pbmc8k_celltyped.h5ad on LaminHub
-:width: 700px
-:align: center
-:target: https://lamin.ai/laminlabs/lamindata/artifact/GWxjro1eLIeJBjwX0000
-:::
+<div style="text-align: center">
+<a href="https://lamin.ai/laminlabs/lamindata/artifact/GWxjro1eLIeJBjwX0000"><img src="https://lamin-site-assets.s3.amazonaws.com/.lamindb/pFpvzazFA1mnkRCd0000.png" alt="The full cross-language lineage of showcase/pbmc8k_celltyped.h5ad on LaminHub" width="700" style="padding: 0;"/></a>
+</div>
 
 Every node in this graph lives in `laminlabs/lamindata`:
 
@@ -287,12 +284,9 @@ Every node in this graph lives in `laminlabs/lamindata`:
 
 Opening the `nf-core/scrnaseq` node lands on the [pipeline run](https://lamin.ai/laminlabs/lamindata/run/XQYuAkIYyecNSpcf): the exact pipeline revision, the inputs it read, the outputs it published, and the Nextflow execution report. nf-core pipelines write that report by default, and `nf-lamin` attaches it to the run.
 
-:::{figure} \_static/nf-lamin/run.png
-:alt: The nf-core/scrnaseq run on LaminHub, with its inputs, outputs and Nextflow execution report
-:width: 700px
-:align: center
-:target: https://lamin.ai/laminlabs/lamindata/run/XQYuAkIYyecNSpcf
-:::
+<div style="text-align: center">
+<a href="https://lamin.ai/laminlabs/lamindata/run/XQYuAkIYyecNSpcf"><img src="https://lamin-site-assets.s3.amazonaws.com/.lamindb/4YdoXGQK0oJSU2Qd0000.png" alt="The nf-core/scrnaseq run on LaminHub, with its inputs, outputs and Nextflow execution report" width="700" style="padding: 0;"/></a>
+</div>
 
 ## Trying it out
 
