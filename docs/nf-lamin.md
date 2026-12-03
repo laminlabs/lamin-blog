@@ -46,7 +46,7 @@ nextflow run nf-core/scrnaseq --input s3://my-bucket/samplesheet.csv --outdir s3
 ```
 
 Every remote file a process reads is linked to the run as an input artifact, and every file the pipeline publishes as an output artifact.
-Thereby any Nextflow pipeline becomes one deterministic component in the organizations data flow.
+Thereby any Nextflow pipeline becomes one deterministic component in an organization's broader data flow.
 
 ## Inputs & outputs
 
