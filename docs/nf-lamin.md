@@ -1,17 +1,19 @@
 ---
 title: "nf-lamin: Tracking data lineage across Nextflow pipeline runs"
 date: 2026-11-19
-author: rcannood, jpfeuffer, SZhengP, lazappi, tgelafr, Zethson, fredericenard, sunnyosun, ap, andreassteffen, falexwolf
+author: rcannood, jpfeuffer, SZhengP, lazappi, tgelafr, chaichontat, Zethson, fredericenard, sunnyosun, ap, andreassteffen, falexwolf
 affiliation:
   rcannood: Edaro, Ghent
   SZhengP: Pfizer, Cambridge, MA
   tgelafr: Pfizer, Cambridge, MA
   andreassteffen: Pfizer, Berlin
   ap: Pfizer, Berlin
-  falexwolf: Lamin Labs, Munich
-  fredericenard: Lamin Labs, Munich
   jpfeuffer: Pfizer, Berlin
   lazappi: Data Intuitive, Lebbeke
+  falexwolf: Lamin Labs, Munich
+  Koncopd: Lamin Labs, Munich
+  chaichontat: Lamin Labs, NYC
+  fredericenard: Lamin Labs, NYC
   sunnyosun: Lamin Labs, Munich
   Zethson: Lamin Labs, Munich
 docs: https://docs.lamin.ai/nf-lamin
