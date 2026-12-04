@@ -24,7 +24,6 @@ repo: https://github.com/laminlabs/nf-lamin
 Nextflow powers data pipelines across the life sciences.
 But the data flow around a pipeline can be hard to trace. Which samples and metadata went in? Which analyses used the outputs?
 Here we present `nf-lamin`, an open-source Nextflow plugin that records that lineage without changing the pipeline.
-It resolves inputs through Nextflow's `file()` mechanism and registers outputs through Nextflow's artifact publishing system.
 
 ```{raw} html
 <div style="text-align: center">
@@ -38,14 +37,13 @@ Data analysis in Python or R often start in a setting like this:
 <img src="https://lamin-site-assets.s3.amazonaws.com/.lamindb/zy0p2pPy7SY2qvB80000.png" alt="A Slack thread: results posted as an S3 path months ago, questions arriving today." width="560" style="padding: 0;"/>
 </div>
 
-On a good day, tracing sample sheets and reference genomes back through output paths and execution logs just costs a certain amount of LLM tokens. In practice people often rerun the workflow with the parameters they think were used, and hope the results come close enough. For Python and R workflows, `lamindb` & `laminr` already provide traceability: one `track()` call captures the code, its execution, and the data it touched. `nf-lamin` brings the same traceability to Nextflow. All you have to do is passing the plugin to your existing pipeline:
+On a good day, tracing sample sheets and reference genomes back through output paths and execution logs just costs a certain amount of LLM tokens. In practice people often rerun the workflow with the parameters they think were used, and hope the results come close enough. For Python and R workflows, `lamindb` & `laminr` already provide traceability: one `track()` call captures the code, its execution, and the data it touched. `nf-lamin` brings the same traceability to Nextflow. Pass the plugin to an existing pipeline:
 
 ```bash
 nextflow run nf-core/scrnaseq -plugins nf-lamin --input s3://my-bucket/samplesheet.csv --outdir s3://my-bucket/results
 ```
 
-Every remote file a process reads is linked to the run as an input artifact, and every file the pipeline publishes as an output artifact.
-Thereby any Nextflow pipeline becomes one deterministic component in an organization's broader data flow.
+Every file a pipeline run reads becomes an input artifact and every file the pipeline publishes becomes an output artifact. The Nextflow pipeline itself becomes one deterministic component in an organization's broader data flow.
 
 ## Inputs & outputs
 
@@ -54,15 +52,7 @@ Inputs and outputs can be addressed in two ways, and both can be mixed within on
 - **A path** (`s3://`, `gs://`, `https://`, ...). Nextflow accesses it with your own credentials, configured as usual. An input that is already an artifact in LaminDB is matched by its path; any other files are registered as artifacts on the fly.
 - **A `lamin://` URI**. An input artifact is referenced by its `uid`, and outputs are published into a storage location of your LaminDB instance. LaminHub federates storage credentials, so no further configuration of credentials is needed.
 
-This is how a call with Lamin URIs looks:
-
-```bash
-nextflow run nf-core/scrnaseq \
-  --input  'lamin://laminlabs/lamindata/artifact/rF7oiknTdhpfqU5H' \
-  --outdir 'lamin://laminlabs/lamindata#prefix=results'
-```
-
-The plugin resolves `lamin://` URIs through Nextflow's standard `file()` mechanism, so they work for pipeline parameters, sample sheet entries & channel operations alike. The same `uid` resolves everywhere else you work:
+The plugin resolves `lamin://` URIs through Nextflow's standard `file()` mechanism, so they work for pipeline parameters, sample sheet entries, and channel operations alike. The same `uid` resolves everywhere else you work:
 
 :::::{tab-set}
 ::::{tab-item} Nextflow
@@ -163,9 +153,9 @@ nextflow run nf-core/scrnaseq \
   --outdir   'lamin://laminlabs/lamindata#prefix=showcase/scrnaseq_pbmc8k'
 ```
 
-This run mixes both ways of addressing data. The sample sheet is referenced by its `uid`, the FASTQs it lists are plain `s3://` paths, the reference is a plain Ensembl `https://` URL, and the outputs are published into the storage of `laminlabs/lamindata`. `nf-lamin` links all of the inputs to the run as input artifacts, so the FASTQs and the reference show up in the lineage even though they never lived in LaminDB.
+This run mixes both ways of addressing data. The sample sheet is referenced by its `uid`, the FASTQs it lists are plain `s3://` paths, the reference is a plain Ensembl `https://` URL, and the outputs are published into the storage of `laminlabs/lamindata`. The FASTQs and the reference were not artifacts beforehand; they show up because the pipeline reads them.
 
-A `scrnaseq` run writes many files, so this config excludes everything by default and opts back in to the CellBender-filtered count matrix (`combined_cellbender_filter_matrix.h5ad`) and the MultiQC report:
+`nf-core/scrnaseq` publishes more files than this walkthrough needs, so the config drops every output and opts back in to the CellBender-filtered count matrix (`combined_cellbender_filter_matrix.h5ad`) and the MultiQC report:
 
 :::{dropdown} nextflow.config
 
