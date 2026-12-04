@@ -103,6 +103,7 @@ lamin get artifact --uid rF7oiknTdhpfqU5H
 `nf-lamin` tracks lineage across languages, not just within Nextflow. To show this end to end, we ran a small showcase: build a sample sheet in an R script, quantify public 10x PBMC data with `nf-core/scrnaseq`, and assign cell types to the resulting AnnData file with CellTypist in a Python script.
 
 ```{mermaid}
+%%{init: {"htmlLabels": false}}%%
 flowchart LR
     rscript("1_samplesheet.R"):::focal
     fastq("FASTQs"):::artifact
