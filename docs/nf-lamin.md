@@ -299,6 +299,14 @@ export LAMIN_CURRENT_INSTANCE=my-org/my-instance
 
 `laminr`, `lamindb` & `nf-lamin` all read the instance and the API key from these variables, and the pipeline outputs are published into the instance's storage, so none of the scripts needs editing.
 
+## Code & data availability
+
+See the previous section for the example of this blog post. The source code and the docs are here:
+
+- Docs: https://docs.lamin.ai/nf-lamin
+- Repo: https://github.com/laminlabs/nf-lamin
+- Java client: https://github.com/laminlabs/lamin-api-client-java
+
 ## Acknowledgements
 
 We are grateful to the Nextflow team for merging several pull requests into Nextflow. In fact, much of the plugin infrastructure `nf-lamin` builds on -- the extension points, the plugin repository & the plugin template -- took shape over the course of `nf-lamin`'s development.
