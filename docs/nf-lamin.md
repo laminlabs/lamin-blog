@@ -6,7 +6,6 @@ affiliation:
   rcannood: Edaro, Ghent
   SZhengP: Pfizer, Cambridge, MA
   tgelafr: Pfizer, Cambridge, MA
-  andreassteffen: Pfizer, Berlin
   joesaelens: Pfizer, Cambridge, MA
   ap: Pfizer, Berlin
   jpfeuffer: Pfizer, Berlin
