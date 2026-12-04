@@ -60,7 +60,7 @@ This is how a call with Lamin URIs looks like:
 
 ```bash
 nextflow run nf-core/scrnaseq \
-  --input  lamin://laminlabs/lamindata/artifact/rF7oiknTdhpfqU5H \
+  --input  'lamin://laminlabs/lamindata/artifact/rF7oiknTdhpfqU5H' \
   --outdir 'lamin://laminlabs/lamindata#prefix=results'
 ```
 
@@ -101,7 +101,7 @@ lamin get artifact --uid rF7oiknTdhpfqU5H
 
 ## An example
 
-`nf-lamin` tracks lineage across languages, not just within Nextflow. To show this end to end, we ran a small showcase: build a sample sheet in an R script, quantify public 10x PBMC data with `nf-core/scrnaseq`, and assign cell types to the resulting AnnData file with CellTypist in a Python script.
+Let's look at an example that illustrates how a Nextflow pipeline connects to upstream and downstream data lineage: We build a sample sheet in an R script, quantify public 10x PBMC reads with `nf-core/scrnaseq`, and assign cell types to the resulting AnnData file with CellTypist in a Python script.
 
 ```{mermaid}
 %%{init: {"htmlLabels": false}}%%
