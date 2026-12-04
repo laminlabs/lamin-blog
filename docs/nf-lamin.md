@@ -38,12 +38,10 @@ Data analysis in Python or R often start in a setting like this:
 <img src="https://lamin-site-assets.s3.amazonaws.com/.lamindb/zy0p2pPy7SY2qvB80000.png" alt="A Slack thread: results posted as an S3 path months ago, questions arriving today." width="560" style="padding: 0;"/>
 </div>
 
-On a good day, tracing sample sheets and reference genomes back through output paths and execution logs just costs a certain amount of LLM tokens. In practice people often rerun the workflow with the parameters they think were used, and hope the results come close enough. For Python and R workflows, `lamindb` & `laminr` already fix the problem of data lineage: one `track()` call records the code, its execution, and the data it touched, and every artifact gets a `uid` that identifies it wherever it is stored.
-
-`nf-lamin` brings the same traceability to Nextflow. Enable the plugin in your Nextflow config and launch the pipeline the way you always do:
+On a good day, tracing sample sheets and reference genomes back through output paths and execution logs just costs a certain amount of LLM tokens. In practice people often rerun the workflow with the parameters they think were used, and hope the results come close enough. For Python and R workflows, `lamindb` & `laminr` already provide traceability: one `track()` call captures the code, its execution, and the data it touched. `nf-lamin` brings the same traceability to Nextflow. All you have to do is passing the plugin to your existing pipeline:
 
 ```bash
-nextflow run nf-core/scrnaseq --input s3://my-bucket/samplesheet.csv --outdir s3://my-bucket/results
+nextflow run nf-core/scrnaseq -plugins nf-lamin --input s3://my-bucket/samplesheet.csv --outdir s3://my-bucket/results
 ```
 
 Every remote file a process reads is linked to the run as an input artifact, and every file the pipeline publishes as an output artifact.
