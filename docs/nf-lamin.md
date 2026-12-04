@@ -64,8 +64,6 @@ nextflow run nf-core/scrnaseq \
   --outdir 'lamin://laminlabs/lamindata#prefix=results'
 ```
 
-An output location is written as `lamin://<owner>/<instance>?prefix=<key>`. Nextflow's `file()` reads `?` as a glob wildcard, which breaks the `--outdir` validation of nf-core pipelines, so since `nf-lamin` 1.0.1 a `#` can be used in its place.
-
 The plugin resolves `lamin://` URIs through Nextflow's standard `file()` mechanism, so they work for pipeline parameters, sample sheet entries & channel operations alike. The same `uid` resolves everywhere else you work:
 
 :::::{tab-set}
