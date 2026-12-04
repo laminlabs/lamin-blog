@@ -1,7 +1,7 @@
 ---
 title: "nf-lamin: Tracking data lineage across Nextflow pipeline runs"
 date: 2026-12-04
-author: rcannood, jpfeuffer, SZhengP, joesaelens, lazappi, tgelafr, chaichontat, Zethson, fredericenard, sunnyosun, ap, andreassteffen, falexwolf
+author: rcannood, jpfeuffer, SZhengP, joesaelens, lazappi, tgelafr, Koncopd, chaichontat, Zethson, fredericenard, sunnyosun, ap, andreassteffen, falexwolf
 affiliation:
   rcannood: Edaro, Ghent
   SZhengP: Pfizer, Cambridge, MA
@@ -54,7 +54,7 @@ Inputs and outputs can be addressed in two ways, and both can be mixed within on
 - **A path** (`s3://`, `gs://`, `https://`, ...). Nextflow accesses it with your own credentials, configured as usual. An input that is already an artifact in LaminDB is matched by its path; any other files are registered as artifacts on the fly.
 - **A `lamin://` URI**. An input artifact is referenced by its `uid`, and outputs are published into a storage location of your LaminDB instance. LaminHub federates storage credentials, so no further configuration of credentials is needed.
 
-This is how a call with Lamin URIs looks like:
+This is how a call with Lamin URIs looks:
 
 ```bash
 nextflow run nf-core/scrnaseq \
@@ -102,16 +102,16 @@ Let's look at an example that illustrates how a Nextflow pipeline connects to up
 ```{mermaid}
 %%{init: {"htmlLabels": false}}%%
 flowchart LR
-    rscript("1_samplesheet.R"):::focal
+    rscript("1_samplesheet_pbmc8k.R"):::focal
     fastq("FASTQs"):::artifact
     ref("GRCh38 FASTA & GTF"):::artifact
     sheet("samplesheet.csv"):::artifact
     nf("nf-core/scrnaseq"):::focal
     h5ad("raw_data.h5ad"):::artifact
-    nb("3_celltyping.py"):::focal
+    py("3_celltyping.py"):::focal
     ann("celltyped.h5ad"):::artifact
 
-    rscript --> sheet --> nf --> h5ad --> nb --> ann
+    rscript --> sheet --> nf --> h5ad --> py --> ann
     fastq --> nf
     ref --> nf
 ```
@@ -165,7 +165,7 @@ nextflow run nf-core/scrnaseq \
 
 This run mixes both ways of addressing data. The sample sheet is referenced by its `uid`, the FASTQs it lists are plain `s3://` paths, the reference is a plain Ensembl `https://` URL, and the outputs are published into the storage of `laminlabs/lamindata`. `nf-lamin` links all of the inputs to the run as input artifacts, so the FASTQs and the reference show up in the lineage even though they never lived in LaminDB.
 
-A `scrnaseq` run writes many files, so this config excludes everything by default and opts back in to the combined count matrix and the MultiQC report:
+A `scrnaseq` run writes many files, so this config excludes everything by default and opts back in to the CellBender-filtered count matrix (`combined_cellbender_filter_matrix.h5ad`) and the MultiQC report:
 
 :::{dropdown} nextflow.config
 
@@ -299,19 +299,11 @@ export LAMIN_CURRENT_INSTANCE=my-org/my-instance
 
 `laminr`, `lamindb` & `nf-lamin` all read the instance and the API key from these variables, and the pipeline outputs are published into the instance's storage, so none of the scripts needs editing.
 
-## Code & data availability
-
-See the previous section for the example of this blog post. The source code and the docs are here:
-
-- Docs: https://docs.lamin.ai/nf-lamin
-- Repo: https://github.com/laminlabs/nf-lamin
-- Java client: https://github.com/laminlabs/lamin-api-client-java
-
 ## Acknowledgements
 
-We are grateful to the Nextflow team for merging several pull request into Nextflow. In fact, much of the plugin infrastructure `nf-lamin` builds on -- the extension points, the plugin repository & the plugin template -- took shape over the course of `nf-lamin`'s development.
+We are grateful to the Nextflow team for merging several pull requests into Nextflow. In fact, much of the plugin infrastructure `nf-lamin` builds on -- the extension points, the plugin repository & the plugin template -- took shape over the course of `nf-lamin`'s development.
 
 ## Author contributions
 
-Robrecht designed and implemented the `nf-lamin` plugin, Lamin's Java client, and made several pull requests to Nextflow itself to enable hooking into its publishing system.
+Robrecht designed and implemented the `nf-lamin` plugin and Lamin's [Java client](https://github.com/laminlabs/lamin-api-client-java), which the plugin uses to talk to LaminDB, and made several pull requests to Nextflow itself to enable hooking into its publishing system.
 All other authors assisted with diverse contributions.
