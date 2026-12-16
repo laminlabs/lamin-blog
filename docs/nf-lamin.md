@@ -1,15 +1,10 @@
 ---
 title: "nf-lamin: Tracking data lineage across Nextflow pipeline runs"
 date: 2026-12-04
-author: rcannood, jpfeuffer, SZhengP, joesaelens, lazappi, hcannoodt, tgelafr, Koncopd, chaichontat, Zethson, fredericenard, sunnyosun, ap, falexwolf
+author: rcannood, lazappi, hcannoodt, Koncopd, chaichontat, Zethson, fredericenard, sunnyosun, falexwolf
 affiliation:
   rcannood: Edaro, Ghent
-  SZhengP: Pfizer, Cambridge, MA
-  tgelafr: Pfizer, Cambridge, MA
-  joesaelens: Pfizer, Cambridge, MA
-  ap: Pfizer, Berlin
   hcannoodt: Data Intuitive, Lebbeke
-  jpfeuffer: Pfizer, Berlin
   lazappi: Data Intuitive, Lebbeke
   falexwolf: Lamin Labs, Munich
   Koncopd: Lamin Labs, Munich
@@ -300,6 +295,8 @@ See the previous section for the example of this blog post. The source code and 
 ## Acknowledgements
 
 We are grateful to the Nextflow team for merging several pull requests into Nextflow. In fact, much of the plugin infrastructure `nf-lamin` builds on -- the extension points, the plugin repository & the plugin template -- took shape over the course of `nf-lamin`'s development.
+
+We thank Julianus Pfeuffer, Shijie Zheng, Joe Saelens, Tatiana Gelaf Romer & Andreas Poehlmann at Pfizer for their contributions to `nf-lamin`.
 
 ## Author contributions
 
