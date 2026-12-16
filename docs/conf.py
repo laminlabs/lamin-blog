@@ -46,6 +46,7 @@ authors = {
     "falexwolf": ("Alex Wolf", "https://falexwolf.com"),
     "felix-fischer": ("Felix Fischer", "https://github.com/felix0097"),
     "fredericenard": ("Frederic Enard", "https://github.com/fredericenard"),
+    "hcannoodt": ("Hendrik Cannoodt", "https://github.com/hcannoodt"),
     "ilan-gold": ("Ilan Gold", "https://github.com/ilan-gold"),
     "ishitajain9717": ("Ishita Jain", "https://github.com/ishitajain9717"),
     "jejomath": ("Jesse Johnson", "https://github.com/jejomath"),
