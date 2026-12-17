@@ -138,7 +138,7 @@ ln$finish()
 
 ```bash
 nextflow run nf-core/scrnaseq \
-  -r 4.1.0 \
+  -r 4.2.0 \
   -profile docker \
   -c nextflow.config \
   --input    lamin://laminlabs/lamindata/artifact/rF7oiknTdhpfqU5H \
@@ -252,7 +252,7 @@ artifact$view_lineage()
 `view_lineage()` renders the graph in the Python or R session. On the LaminHub UI, one can interactively explore each node to open their metadata (click the image to explore):
 
 <div style="text-align: center">
-<a href="https://lamin.ai/laminlabs/lamindata/artifact/GWxjro1eLIeJBjwX0000"><img src="https://lamin-site-assets.s3.amazonaws.com/.lamindb/pFpvzazFA1mnkRCd0000.png" alt="The full cross-language lineage of showcase/pbmc8k_celltyped.h5ad on LaminHub" width="700" style="padding: 0;"/></a>
+<a href="https://lamin.ai/laminlabs/lamindata/artifact/GWxjro1eLIeJBjwX0001"><img src="https://lamin-site-assets.s3.amazonaws.com/.lamindb/pFpvzazFA1mnkRCd0000.png" alt="The full cross-language lineage of showcase/pbmc8k_celltyped.h5ad on LaminHub" width="700" style="padding: 0;"/></a>
 </div>
 
 Every node in this graph lives in `laminlabs/lamindata`:
@@ -260,13 +260,13 @@ Every node in this graph lives in `laminlabs/lamindata`:
 | Step                    | Run                                                              | Output artifact                                                                                                         |
 | ----------------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | 1. Sample sheet (R)     | [run](https://lamin.ai/laminlabs/lamindata/run/lImad5Q6qnIPcTAE) | [`showcase/pbmc8k_samplesheet.csv`](https://lamin.ai/laminlabs/lamindata/artifact/rF7oiknTdhpfqU5H0000)                 |
-| 2. Pipeline (Nextflow)  | [run](https://lamin.ai/laminlabs/lamindata/run/XQYuAkIYyecNSpcf) | [`showcase/combined_cellbender_filter_matrix.h5ad`](https://lamin.ai/laminlabs/lamindata/artifact/5usKAo9edoKsMrh50000) |
-| 3. Cell typing (Python) | [run](https://lamin.ai/laminlabs/lamindata/run/RF4VGaUDcll78JFm) | [`showcase/pbmc8k_celltyped.h5ad`](https://lamin.ai/laminlabs/lamindata/artifact/GWxjro1eLIeJBjwX0000)                  |
+| 2. Pipeline (Nextflow)  | [run](https://lamin.ai/laminlabs/lamindata/run/VAzNOXP9RTvzMI7o) | [`showcase/combined_cellbender_filter_matrix.h5ad`](https://lamin.ai/laminlabs/lamindata/artifact/5usKAo9edoKsMrh50001) |
+| 3. Cell typing (Python) | [run](https://lamin.ai/laminlabs/lamindata/run/P1KZ6pTRTwYatfPj) | [`showcase/pbmc8k_celltyped.h5ad`](https://lamin.ai/laminlabs/lamindata/artifact/GWxjro1eLIeJBjwX0001)                  |
 
-Opening the `nf-core/scrnaseq` node lands on the [pipeline run](https://lamin.ai/laminlabs/lamindata/run/XQYuAkIYyecNSpcf): the exact pipeline revision, the inputs it read, the outputs it published, and the Nextflow execution report. nf-core pipelines write that report by default, and `nf-lamin` attaches it to the run.
+Opening the `nf-core/scrnaseq` node lands on the [pipeline run](https://lamin.ai/laminlabs/lamindata/run/VAzNOXP9RTvzMI7o): the exact pipeline revision, the inputs it read, the outputs it published, and the Nextflow execution report. nf-core pipelines write that report by default, and `nf-lamin` attaches it to the run.
 
 <div style="text-align: center">
-<a href="https://lamin.ai/laminlabs/lamindata/run/XQYuAkIYyecNSpcf"><img src="https://lamin-site-assets.s3.amazonaws.com/.lamindb/4YdoXGQK0oJSU2Qd0000.png" alt="The nf-core/scrnaseq run on LaminHub, with its inputs, outputs and Nextflow execution report" width="700" style="padding: 0;"/></a>
+<a href="https://lamin.ai/laminlabs/lamindata/run/VAzNOXP9RTvzMI7o"><img src="https://lamin-site-assets.s3.amazonaws.com/.lamindb/4YdoXGQK0oJSU2Qd0000.png" alt="The nf-core/scrnaseq run on LaminHub, with its inputs, outputs and Nextflow execution report" width="700" style="padding: 0;"/></a>
 </div>
 
 ## Trying it out
