@@ -1,6 +1,6 @@
 ---
 title: "nf-lamin: Tracking data lineage across Nextflow pipeline runs"
-date: 2026-12-04
+date: 2026-12-18
 author: rcannood, lazappi, hcannoodt, Koncopd, chaichontat, Zethson, fredericenard, sunnyosun, falexwolf
 affiliation:
   rcannood: Edaro, Ghent
