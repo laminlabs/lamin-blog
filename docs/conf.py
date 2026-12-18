@@ -34,8 +34,6 @@ html_theme_options["icon_links"] = [
 extensions.append("ablog")
 authors = {
     "AllaVinner": ("Joel Ottosson", "https://github.com/AllaVinner"),
-    "andreassteffen": ("Andreas Steffen", "https://github.com/andreassteffen"),
-    "ap": ("Andreas Poehlmann", "https://github.com/ap--"),
     "alexras": ("Alex Rasmussen", "https://github.com/alexras"),
     "chaichontat": ("Chaichontat Sriworarat", "https://github.com/chaichontat"),
     "ebadukhan": ("Ebad Khan", "https://github.com/ebadukhan"),
@@ -51,8 +49,6 @@ authors = {
     "ishitajain9717": ("Ishita Jain", "https://github.com/ishitajain9717"),
     "jejomath": ("Jesse Johnson", "https://github.com/jejomath"),
     "jkobject": ("Jeremie Kalfon", "https://www.jkobject.com"),
-    "jpfeuffer": ("Julianus Pfeuffer", "https://github.com/jpfeuffer"),
-    "joesaelens": ("Joe Saelens", "https://github.com/joesaelens"),
     "keller-mark": ("Mark Keller", "https://github.com/keller-mark"),
     "Koncopd": ("Sergei Rybakov", "https://github.com/Koncopd"),
     "lazappi": ("Luke Zappia", "https://github.com/lazappi"),
@@ -66,8 +62,6 @@ authors = {
     "sheetalgiri": ("Sheetal Giri", "https://github.com/sheetalgiri"),
     "sophiamaedler": ("Sophia C. Mädler", "https://github.com/sophiamaedler"),
     "sunnyosun": ("Sunny Sun", "https://github.com/sunnyosun"),
-    "SZhengP": ("Shijie Zheng", "https://github.com/SZhengP"),
-    "tgelafr": ("Tatiana Gelaf Romer", "https://github.com/tgelafr"),
     "timtreis": ("Tim Treis", "https://github.com/timtreis"),
     "tjburns08": ("Tyler Burns", "https://github.com/tjburns08"),
     "yanay-rosen": ("Yanay Rosen", "https://twitter.com/YanayRosen"),
